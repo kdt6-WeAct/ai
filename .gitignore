@@ -1,0 +1,91 @@
+# kdt6-WeAct ai .gitignore = 공통 + ai 전용 (원본: parts/)
+
+############################################
+# 공통 (모든 저장소)
+############################################
+
+### 비밀값 · 자격 증명 ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*accessKeys*.csv
+*credentials*.csv
+credentials
+.aws/
+secrets/
+
+### Kubernetes ###
+kubeconfig
+*.kubeconfig
+.kube/
+
+### 로그 · 임시 ###
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+
+### IDE ###
+.idea/*
+!.idea/codeStyles/
+!.idea/runConfigurations/
+*.iml
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+.history/
+
+### OS ###
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+############################################
+# ai (Python · 모델)
+############################################
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+### Jupyter ###
+.ipynb_checkpoints/
+
+### 모델 가중치 · 데이터 (S3 등 별도 저장) ###
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.h5
+*.pkl
+*.parquet
+# 폴더 이름은 팀 구조 확인 후 조정
+/models/
+/data/
+mlruns/
+wandb/
+.cache/huggingface/
